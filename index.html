@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocina Desde Cero — Improve Lifestyle ProgCo</title>
+<meta name="description" content="La guía definitiva para quien nunca ha cocinado. Aprende técnicas reales, 10 recetas esenciales y todo lo que necesitas para dominar tu cocina con confianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9922A;
+    --gold-light: #E8B84B;
+    --gold-pale: #FDF4E3;
+    --dark: #0F0E0C;
+    --dark-2: #1C1A16;
+    --dark-3: #2A2721;
+    --text: #1C1A16;
+    --text-muted: #6B6457;
+    --text-light: #A09888;
+    --border: rgba(0,0,0,0.10);
+    --border-gold: rgba(201,146,42,0.25);
+    --white: #FEFCF8;
+    --radius: 4px;
+    --radius-lg: 8px;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: #fff;
+    padding: 5rem 1.5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% -10%, rgba(201,146,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 110%, rgba(201,146,42,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-inner { position: relative; max-width: 680px; margin: 0 auto; }
+
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(232,184,75,0.30);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    color: #fff;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.68);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .price-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-before {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    font-weight: 300;
+  }
+
+  .price-now {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.40);
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 1rem 2.8rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn:hover { background: #b5811f; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+  }
+  .btn-outline:hover { background: var(--gold); color: #fff; }
+
+  .hero-guarantee {
+    margin-top: 1rem;
+    font-size: 12px;
+    color: rgba(255,255,255,0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .lock-icon { font-size: 13px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+  section { padding: 4rem 0; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+    margin: 0 1.5rem;
+  }
+
+  /* ── PAIN ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .pain-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    background: #FAFAF8;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 3px 0 0 3px;
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ── MODULES ── */
+  .modules-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .module-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.2rem;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .module-item:hover {
+    border-color: var(--border-gold);
+    box-shadow: 0 2px 12px rgba(201,146,42,0.08);
+  }
+
+  .module-num {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid var(--border-gold);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .module-info strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--sans);
+  }
+
+  .module-info span { font-size: 13px; color: var(--text-muted); }
+
+  /* ── RECIPES ── */
+  .recipes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .recipe-pill {
+    background: #FAFAF8;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+
+  .recipe-pill:hover { border-color: var(--border-gold); }
+
+  .recipe-pill span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .benefit-row { display: flex; gap: 14px; align-items: flex-start; }
+
+  .check-circle {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .check-circle svg { width: 11px; height: 11px; }
+
+  .benefit-row p { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  /* ── STATS ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 0.75rem; }
+
+  .stat-card {
+    text-align: center;
+    padding: 1.2rem 0.75rem;
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-lg);
+    background: var(--gold-pale);
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── BONUS ── */
+  .bonus-card {
+    background: var(--gold-pale);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .bonus-badge {
+    min-width: 52px;
+    height: 52px;
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bonus-info strong { font-size: 14px; font-weight: 500; color: var(--text); display: block; margin-bottom: 4px; }
+  .bonus-info p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── AUTHOR ── */
+  .author-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    display: flex;
+    gap: 1.4rem;
+    align-items: flex-start;
+    background: #fff;
+  }
+
+  .author-avatar {
+    min-width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 2px solid var(--border-gold);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .author-info strong { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--text); display: block; margin-bottom: 6px; }
+  .author-info p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 10px; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { display: flex; flex-direction: column; gap: 12px; }
+
+  .testimonial {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    background: #fff;
+    position: relative;
+    padding-top: 1.4rem;
+  }
+
+  .testimonial::before {
+    content: '\201C';
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold-light);
+    position: absolute;
+    top: -4px;
+    left: 14px;
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .stars { color: var(--gold); font-size: 13px; margin-bottom: 8px; }
+
+  .testimonial p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+
+  .t-author { font-size: 12px; color: var(--text-light); font-style: normal; }
+
+  /* ── CTA BOX ── */
+  .cta-box {
+    background: var(--dark);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% -10%, rgba(201,146,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box-inner { position: relative; }
+
+  .cta-box h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .cta-box p { font-size: 14px; color: rgba(255,255,255,0.58); margin-bottom: 1.8rem; }
+
+  .cta-price-before {
+    font-size: 14px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .cta-price-now {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .cta-fine { margin-top: 1rem; font-size: 12px; color: rgba(255,255,255,0.32); }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.2rem;
+    background: #fff;
+  }
+
+  .faq-item strong { font-size: 14px; font-weight: 500; color: var(--text); display: block; margin-bottom: 5px; }
+  .faq-item p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2);
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .pain-grid, .recipes-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .author-card { flex-direction: column; align-items: center; text-align: center; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    .bonus-card { flex-direction: column; align-items: flex-start; }
+    section { padding: 3rem 0; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.55s ease both;
+  }
+
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.30s; }
+  .hero-inner > *:nth-child(5) { animation-delay: 0.35s; }
+  .hero-inner > *:nth-child(6) { animation-delay: 0.40s; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1357802959726672');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-tag">Improve Lifestyle ProgCo &nbsp;·&nbsp; Guía digital 2026</div>
+    <h1>Aprende a cocinar<br>desde cero — <em>sin excusas,<br>sin experiencia previa</em></h1>
+    <p class="hero-sub">La guía definitiva con técnicas reales, 10 recetas esenciales y todo lo que necesitas para dominar tu cocina con confianza desde el primer día.</p>
+    <div class="price-wrap">
+      <span class="price-before">USD $39.99</span>
+      <span class="price-now">USD $12.99</span>
+    </div>
+    <p class="price-note">Acceso inmediato &nbsp;·&nbsp; Descarga digital &nbsp;·&nbsp; Pago único</p>
+    <a class="btn" href="https://pay.hotmart.com/D105022581M?checkoutMode=10" target="_blank">Quiero mi guía ahora →</a>
+    <p class="hero-guarantee"><span class="lock-icon">🔒</span> Compra segura vía Hotmart &nbsp;·&nbsp; Garantía de 7 días</p>
+  </div>
+</header>
+
+<!-- ══ DOLOR ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">¿Te identificas?</div>
+    <h2 class="section-title">¿Llevas demasiado tiempo sin saber qué cocinar?</h2>
+    <div class="pain-grid">
+      <div class="pain-card"><p>Dependes del delivery o la comida procesada y ya no quieres gastar tanto</p></div>
+      <div class="pain-card"><p>Intentaste seguir recetas y algo siempre salió mal, sin saber por qué</p></div>
+      <div class="pain-card"><p>Crees que cocinar es "para otros" y que tú simplemente no tienes el talento</p></div>
+      <div class="pain-card"><p>Quieres comer mejor y más sano, pero no sabes por dónde empezar</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ MÓDULOS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Lo que vas a aprender</div>
+    <h2 class="section-title">7 módulos que te llevan de cero a cocinero/a seguro/a</h2>
+    <div class="modules-list">
+      <div class="module-item"><div class="module-num">1</div><div class="module-info"><strong>Tu cocina, tu territorio</strong><span>Utensilios esenciales, organización y el método mise en place</span></div></div>
+      <div class="module-item"><div class="module-num">2</div><div class="module-info"><strong>La despensa inteligente</strong><span>Los 20 ingredientes base, especias clave y cómo leer etiquetas</span></div></div>
+      <div class="module-item"><div class="module-num">3</div><div class="module-info"><strong>Técnicas fundamentales</strong><span>Cortes de cuchillo, métodos de cocción y cómo sazonar correctamente</span></div></div>
+      <div class="module-item"><div class="module-num">4</div><div class="module-info"><strong>10 recetas de supervivencia</strong><span>Los platos que todo principiante debe dominar sí o sí</span></div></div>
+      <div class="module-item"><div class="module-num">5</div><div class="module-info"><strong>Planificación y nutrición básica</strong><span>Menú semanal en 20 min, batch cooking y compra inteligente</span></div></div>
+      <div class="module-item"><div class="module-num">6</div><div class="module-info"><strong>Errores comunes y cómo evitarlos</strong><span>Aprende de los fallos sin frustrarte — con soluciones exactas</span></div></div>
+      <div class="module-item"><div class="module-num">7</div><div class="module-info"><strong>Cocina para cada situación</strong><span>Invitados, niños, dietas especiales y presupuesto ajustado</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ RECETAS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Las 10 recetas incluidas</div>
+    <h2 class="section-title">Platos reales que dominarás desde el día uno</h2>
+    <div class="recipes-grid">
+      <div class="recipe-pill">Huevos revueltos perfectos<span>5 maneras distintas</span></div>
+      <div class="recipe-pill">Arroz blanco esponjoso<span>Sin que se pegue, siempre</span></div>
+      <div class="recipe-pill">Pasta al dente con salsa<span>La salsa de tomate básica</span></div>
+      <div class="recipe-pill">Pollo al horno jugoso<span>Piel dorada, interior tierno</span></div>
+      <div class="recipe-pill">Sopa de verduras<span>Reconfortante y nutritiva</span></div>
+      <div class="recipe-pill">Ensalada completa<span>Con vinagreta perfecta</span></div>
+      <div class="recipe-pill">Verduras salteadas<span>Técnica de wok en casa</span></div>
+      <div class="recipe-pill">Tortilla española<span>El clásico infalible</span></div>
+      <div class="recipe-pill">Lentejas con chorizo<span>Guiso económico y nutritivo</span></div>
+      <div class="recipe-pill">Mousse de chocolate<span>Postre sin horno, sin complicaciones</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ BENEFICIOS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Por qué esta guía</div>
+    <h2 class="section-title">¿Por qué esta guía y no una receta de YouTube?</h2>
+    <div class="benefits-list">
+      <div class="benefit-row">
+        <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>No es solo recetas — te enseña las técnicas base para que puedas cocinar cualquier cosa, no solo copiar pasos</p>
+      </div>
+      <div class="benefit-row">
+        <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Incluye glosario culinario completo, tablas de temperaturas seguras y conversión de medidas anglosajona a métrica</p>
+      </div>
+      <div class="benefit-row">
+        <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Lenguaje claro y sin tecnicismos — pensada específicamente para quien nunca ha cocinado</p>
+      </div>
+      <div class="benefit-row">
+        <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Basada en investigaciones reales y recomendaciones de chefs como Gordon Ramsay, Julia Child y Ferran Adrià</p>
+      </div>
+      <div class="benefit-row">
+        <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#C9922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>La tienes para siempre — descarga en PDF y consulta cuando quieras, sin conexión ni suscripciones</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ STATS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Datos que importan</div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num">$1,500+</span>
+        <span class="stat-lbl">de ahorro anual cocinando en casa*</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">33 págs</span>
+        <span class="stat-lbl">de contenido práctico y concreto</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">7 días</span>
+        <span class="stat-lbl">de garantía de devolución total</span>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--text-light)">*Según datos de la OCDE para personas que comen fuera habitualmente</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ BONUS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Bonus incluido sin costo extra</div>
+    <h2 class="section-title">Más de lo que esperabas</h2>
+    <div class="bonus-card">
+      <div class="bonus-badge">GRATIS</div>
+      <div class="bonus-info">
+        <strong>Anexo completo de referencia rápida</strong>
+        <p>Glosario de 15 términos culinarios esenciales, tabla de conversión de medidas anglosajona a métrica y guía de temperaturas mínimas de cocción seguras (USDA/FAO) — todo organizado para consulta instantánea mientras cocinas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ AUTOR ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Quién hay detrás</div>
+    <div class="author-card">
+      <div class="author-avatar">IL</div>
+      <div class="author-info">
+        <strong>Improve Lifestyle ProgCo</strong>
+        <p>Somos una comunidad enfocada en mejorar hábitos de vida de forma práctica y accesible. Esta guía nació de una pregunta simple: ¿por qué tantas personas llegan a la adultez sin saber cocinar? La respuesta no es falta de talento — es falta de un punto de partida claro. Eso es exactamente lo que ofrecemos.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Lo que dicen quienes ya cocinaron</div>
+    <h2 class="section-title">Resultados reales de principiantes como tú</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>Llevaba años dependiendo del delivery. Con esta guía hice mi primera tortilla española en la segunda semana. ¡Me sorprendí a mí mismo!</p>
+        <span class="t-author">— Carlos M., 34 años &nbsp;·&nbsp; México</span>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>Lo que más me ayudó fue el módulo de errores comunes. Por fin entendí por qué el arroz me quedaba pegado. Ahora lo hago perfecto siempre.</p>
+        <span class="t-author">— Sofía R., 28 años &nbsp;·&nbsp; Argentina</span>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>La sección de batch cooking cambió completamente mi semana. Dedico 2 horas el domingo y como bien todos los días sin estrés.</p>
+        <span class="t-author">— Diego L., 41 años &nbsp;·&nbsp; España</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ CTA FINAL ══ -->
+<section>
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-box-inner">
+        <h2>Empieza a cocinar hoy mismo</h2>
+        <p>Descarga tu guía al instante y en menos de 30 minutos ya estarás preparando tu primer plato.</p>
+        <div class="cta-price-before">Precio normal: USD $39.99</div>
+        <span class="cta-price-now">USD $12.99</span>
+        <div>
+          <a class="btn" href="https://pay.hotmart.com/D105022581M?checkoutMode=10" target="_blank">Comprar ahora — acceso inmediato →</a>
+        </div>
+        <p class="cta-fine">Pago seguro vía Hotmart &nbsp;·&nbsp; Garantía de devolución de 7 días &nbsp;·&nbsp; Sin preguntas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ FAQ ══ -->
+<section>
+  <div class="container">
+    <div class="section-label">Preguntas frecuentes</div>
+    <h2 class="section-title">Todo lo que necesitas saber</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <strong>¿Necesito experiencia previa para aprovechar la guía?</strong>
+        <p>Para nada. Está diseñada específicamente para personas que nunca han cocinado o que tienen muy poca experiencia. Empezamos desde cero, de verdad.</p>
+      </div>
+      <div class="faq-item">
+        <strong>¿En qué formato recibo la guía?</strong>
+        <p>En PDF de alta calidad. Puedes leerla en tu teléfono, tablet, computadora o imprimirla. El acceso es inmediato tras la compra a través de Hotmart.</p>
+      </div>
+      <div class="faq-item">
+        <strong>¿Qué pasa si no me convence?</strong>
+        <p>Tienes 7 días de garantía de devolución completa, sin preguntas. Si no quedas satisfecho/a, te devolvemos el dinero.</p>
+      </div>
+      <div class="faq-item">
+        <strong>¿Necesito utensilios especiales o una cocina equipada?</strong>
+        <p>No. El módulo 1 te enseña exactamente qué necesitas mínimo — todo disponible en cualquier tienda por menos de lo que cuesta un par de comidas fuera.</p>
+      </div>
+      <div class="faq-item">
+        <strong>¿Sirve si tengo restricciones alimentarias (vegetariano, sin gluten, etc.)?</strong>
+        <p>Sí. El módulo 7 incluye una sección completa sobre cómo adaptar las recetas a dietas vegetarianas, veganas, sin gluten y sin lactosa.</p>
+      </div>
+      <div class="faq-item">
+        <strong>¿Por cuánto tiempo tendré acceso a la guía?</strong>
+        <p>Para siempre. Una vez descargado el PDF es tuyo, sin suscripciones ni fechas de vencimiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 Improve Lifestyle ProgCo &nbsp;·&nbsp; Todos los derechos reservados</p>
+  <p>Guía digital &nbsp;·&nbsp; Pago procesado de forma segura por Hotmart</p>
+</footer>
+
+</body>
+</html>
