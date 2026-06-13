@@ -347,6 +347,8 @@
   .stat-lbl { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
   /* ── BONUS ── */
+  .bonus-list { display: flex; flex-direction: column; gap: 12px; }
+
   .bonus-card {
     background: var(--gold-pale);
     border: 1px solid var(--border-gold);
@@ -359,7 +361,6 @@
 
   .bonus-badge {
     min-width: 52px;
-    height: 52px;
     border-radius: var(--radius);
     background: var(--gold);
     color: #fff;
@@ -367,13 +368,38 @@
     font-weight: 500;
     letter-spacing: 1px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 8px 6px;
     flex-shrink: 0;
+    text-align: center;
+    gap: 3px;
+  }
+
+  .bonus-badge span {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: line-through;
   }
 
   .bonus-info strong { font-size: 14px; font-weight: 500; color: var(--text); display: block; margin-bottom: 4px; }
   .bonus-info p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  .bonus-total {
+    margin-top: 1.2rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .bonus-total span {
+    color: var(--gold);
+    font-weight: 500;
+    text-decoration: line-through;
+  }
 
   /* ── AUTHOR ── */
   .author-card {
@@ -519,6 +545,7 @@
     .author-card { flex-direction: column; align-items: center; text-align: center; }
     .hero { padding: 3.5rem 1.25rem 3rem; }
     .bonus-card { flex-direction: column; align-items: flex-start; }
+    .bonus-badge { flex-direction: row; padding: 6px 10px; gap: 6px; }
     section { padding: 3rem 0; }
   }
 
@@ -567,7 +594,7 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
     <p class="hero-sub">La guía definitiva con técnicas reales, 10 recetas esenciales y todo lo que necesitas para dominar tu cocina con confianza desde el primer día.</p>
     <div class="price-wrap">
       <span class="price-before">USD $39.99</span>
-      <span class="price-now">USD $12.99</span>
+      <span class="price-now">USD $11.99</span>
     </div>
     <p class="price-note">Acceso inmediato &nbsp;·&nbsp; Descarga digital &nbsp;·&nbsp; Pago único</p>
     <a class="btn" href="https://pay.hotmart.com/D105022581M?checkoutMode=10" target="_blank">Quiero mi guía ahora →</a>
@@ -674,8 +701,8 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
         <span class="stat-lbl">de ahorro anual cocinando en casa*</span>
       </div>
       <div class="stat-card">
-        <span class="stat-num">33 págs</span>
-        <span class="stat-lbl">de contenido práctico y concreto</span>
+        <span class="stat-num">+30</span>
+        <span class="stat-lbl">ingredientes esenciales explicados</span>
       </div>
       <div class="stat-card">
         <span class="stat-num">7 días</span>
@@ -691,15 +718,36 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
 <!-- ══ BONUS ══ -->
 <section>
   <div class="container">
-    <div class="section-label">Bonus incluido sin costo extra</div>
+    <div class="section-label">Bonos incluidos sin costo extra</div>
     <h2 class="section-title">Más de lo que esperabas</h2>
-    <div class="bonus-card">
-      <div class="bonus-badge">GRATIS</div>
-      <div class="bonus-info">
-        <strong>Anexo completo de referencia rápida</strong>
-        <p>Glosario de 15 términos culinarios esenciales, tabla de conversión de medidas anglosajona a métrica y guía de temperaturas mínimas de cocción seguras (USDA/FAO) — todo organizado para consulta instantánea mientras cocinas.</p>
+    <div class="bonus-list">
+
+      <div class="bonus-card">
+        <div class="bonus-badge">GRATIS<span>Valor $7.99</span></div>
+        <div class="bonus-info">
+          <strong>Tu Despensa Inteligente desde Cero</strong>
+          <p>Guía completa de los 30 ingredientes esenciales para todo principiante: para qué sirve cada uno, cómo almacenarlo, cuánto dura y con qué sustituirlo. Incluye lista de compras priorizada para que empieces sin gastar de más.</p>
+        </div>
       </div>
+
+      <div class="bonus-card">
+        <div class="bonus-badge">GRATIS<span>Valor $7.99</span></div>
+        <div class="bonus-info">
+          <strong>Recetario de Emergencia: 10 Platillos en 20 Minutos</strong>
+          <p>Para cuando llegas cansado y no sabes qué cocinar. 10 recetas rápidas con pocos ingredientes — la mayoría ya los tienes en casa — pensadas para alguien que está aprendiendo y quiere comer bien sin complicarse.</p>
+        </div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="bonus-badge">GRATIS<span>Valor $5.99</span></div>
+        <div class="bonus-info">
+          <strong>Mi Diario de Práctica en la Cocina</strong>
+          <p>Un diario personal para registrar cada receta que hagas: qué salió bien, qué mejorarías y cómo te sentiste. Incluye tablero de progreso y logros desbloqueables — porque ver tu avance es la mejor motivación para seguir cocinando.</p>
+        </div>
+      </div>
+
     </div>
+    <p class="bonus-total">Valor total de los bonos: <span>USD $21.97</span> — tuyos gratis con tu compra</p>
   </div>
 </section>
 
@@ -756,8 +804,8 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
       <div class="cta-box-inner">
         <h2>Empieza a cocinar hoy mismo</h2>
         <p>Descarga tu guía al instante y en menos de 30 minutos ya estarás preparando tu primer plato.</p>
-        <div class="cta-price-before">Precio normal: USD $39.99</div>
-        <span class="cta-price-now">USD $12.99</span>
+        <div class="cta-price-before">Precio normal: USD $39.99 + bonos valorados en $21.97</div>
+        <span class="cta-price-now">USD $11.99 — todo incluido</span>
         <div>
           <a class="btn" href="https://pay.hotmart.com/D105022581M?checkoutMode=10" target="_blank">Comprar ahora — acceso inmediato →</a>
         </div>
