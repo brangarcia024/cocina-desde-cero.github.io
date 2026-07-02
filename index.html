@@ -41,6 +41,52 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ── COUNTDOWN BAR ── */
+  .countdown-bar {
+    background: var(--gold);
+    color: #fff;
+    text-align: center;
+    padding: 10px 1.5rem;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .countdown-timer {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.18);
+    padding: 2px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    min-width: 54px;
+    text-align: center;
+  }
+
+  .countdown-bar.urgent .countdown-timer {
+    animation: pulse-red 0.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-red {
+    0%, 100% { background: rgba(0,0,0,0.18); }
+    50% { background: rgba(180,30,30,0.55); }
+  }
+
+  @media (max-width: 520px) {
+    .countdown-bar { font-size: 12px; gap: 5px; }
+    .countdown-timer { font-size: 16px; }
+  }
+
   /* ── HERO ── */
   .hero {
     background: var(--dark);
@@ -602,6 +648,13 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
 </head>
 <body>
 
+<!-- ══ COUNTDOWN BANNER ══ -->
+<div class="countdown-bar" id="countdownBar">
+  <span class="countdown-text">⏳ Oferta especial disponible por tiempo limitado —</span>
+  <span class="countdown-timer" id="countdownTimer">15:00</span>
+  <span class="countdown-text">— después el precio regresa a $39.99</span>
+</div>
+
 <!-- ══ HERO ══ -->
 <header class="hero">
   <div class="hero-inner">
@@ -874,5 +927,46 @@ src="https://www.facebook.com/tr?id=1357802959726672&ev=PageView&noscript=1"
   <p>Guía digital &nbsp;·&nbsp; Pago procesado de forma segura por Hotmart</p>
 </footer>
 
+<script>
+  (function() {
+    var DURATION = 15 * 60; // 15 minutos en segundos
+    var KEY = 'cdz_countdown_end';
+
+    // Si ya hay un timer corriendo, retomarlo; si no, iniciar uno nuevo
+    var stored = sessionStorage.getItem(KEY);
+    var endTime;
+    if (stored) {
+      endTime = parseInt(stored, 10);
+    } else {
+      endTime = Date.now() + DURATION * 1000;
+      sessionStorage.setItem(KEY, endTime);
+    }
+
+    var timerEl = document.getElementById('countdownTimer');
+    var barEl   = document.getElementById('countdownBar');
+
+    function update() {
+      var remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+      var m = Math.floor(remaining / 60);
+      var s = remaining % 60;
+      timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+
+      // Pulso urgente en los últimos 2 minutos
+      if (remaining <= 120) {
+        barEl.classList.add('urgent');
+      }
+
+      // Al llegar a cero, reiniciar el contador
+      if (remaining === 0) {
+        endTime = Date.now() + DURATION * 1000;
+        sessionStorage.setItem(KEY, endTime);
+        barEl.classList.remove('urgent');
+      }
+    }
+
+    update();
+    setInterval(update, 1000);
+  })();
+</script>
 </body>
 </html>
